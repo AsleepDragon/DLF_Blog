@@ -4,8 +4,8 @@
   height: 100%;
   overflow: hidden;
   perspective: 600px;
-  mask-image: radial-gradient(ellipse 78% 82% at 50% 46%, black, transparent),
-    linear-gradient(to top, black, transparent);
+  mask-image: linear-gradient(to right, transparent, black 7%),
+    linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
   mask-composite: intersect;
 }
 
@@ -17,7 +17,8 @@
   display: flex;
   transform: translate(-50%, -50%) scale(1.18)
     rotateX(calc(5deg + var(--pitch, 0deg))) rotateY(calc(-30deg + var(--yaw, 0deg)));
-  transition: transform 160ms ease-out;
+  pointer-events: none;
+  transition: transform 90ms ease-out;
 }
 
 .drift-wall__plane, .drift-wall__column, .drift-wall__track, .drift-wall__tile {
@@ -32,6 +33,7 @@
 }
 
 .drift-wall__tile {
+  pointer-events: auto;
   box-sizing: border-box;
   height: calc(var(--tile-height) + var(--gap));
   padding: calc(var(--gap) / 2);
@@ -43,28 +45,21 @@
   height: 100%;
   object-fit: cover;
   border-radius: 18px;
-  opacity: 0.5;
-  filter: brightness(0.58) saturate(0.92);
-  transition: transform 420ms ease, opacity 420ms ease, filter 420ms ease;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 18%);
+  transition: transform 120ms ease-out;
   user-select: none;
   pointer-events: none;
 }
 
 .drift-wall[data-visible="false"] .drift-wall__track { animation-play-state: paused; }
-@media (hover: hover) {
-  .drift-wall__column:hover .drift-wall__track { animation-play-state: paused; }
-  .drift-wall__tile:hover img {
-    opacity: 1;
-    filter: saturate(1.05);
-    transform: translateZ(60px);
-  }
-}
+.drift-wall__track:has([data-active]) { animation-play-state: paused; }
+.drift-wall__tile[data-active] img { transform: scale(1.035); }
 @media (prefers-reduced-motion: reduce) {
   .drift-wall__track { animation-play-state: paused; }
   .drift-wall__plane {
     transform: translate(-50%, -50%) scale(1.18) rotateX(5deg) rotateY(-30deg);
     transition: none;
   }
-  .drift-wall__tile:hover img { transform: none; }
+  .drift-wall__tile[data-active] img { transform: none; }
   .drift-wall__tile img { transition: none; }
 }

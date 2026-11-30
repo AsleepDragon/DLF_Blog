@@ -19,6 +19,7 @@ const parallax = 0.9;
 export default function DriftWall() {
   const wallRef = useRef(null);
   const planeRef = useRef(null);
+  const activeTile = useRef(null);
   const [planeHeight, setPlaneHeight] = useState(0);
   const [visible, setVisible] = useState(false);
 
@@ -33,8 +34,16 @@ export default function DriftWall() {
     };
   }, []);
 
+  function setActiveTile(tile) {
+    if (tile === activeTile.current) return;
+    activeTile.current?.removeAttribute('data-active');
+    tile?.setAttribute('data-active', '');
+    activeTile.current = tile;
+  }
+
   function aim(event) {
     if (event.pointerType === 'touch') return;
+    setActiveTile(event.target.closest('.drift-wall__tile'));
     const rect = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - 0.5;
     const y = (event.clientY - rect.top) / rect.height - 0.5;
@@ -43,13 +52,15 @@ export default function DriftWall() {
   }
 
   function reset() {
+    setActiveTile(null);
     planeRef.current.style.removeProperty('--yaw');
     planeRef.current.style.removeProperty('--pitch');
   }
 
   return (
     <div className="drift-wall" ref={wallRef} aria-hidden="true" onPointerMove={aim}
-      onPointerLeave={reset} data-visible={visible} style={{ '--tile-height': `${tileHeight}px`, '--gap': `${gap}px` }}>
+      onPointerLeave={reset} onPointerCancel={reset} data-visible={visible}
+      style={{ '--tile-height': `${tileHeight}px`, '--gap': `${gap}px` }}>
       <div className="drift-wall__plane" ref={planeRef}>
         {columns.map((photos, col) => {
           const cycle = photos.length * (tileHeight + gap);
