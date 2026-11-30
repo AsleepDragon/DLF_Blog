@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import SideRays from './SideRays';
 import Welcome from './Welcome';
+import DriftWall from './DriftWall';
 import About from './About';
 
 // Moonlight with the overrides from the shared React Bits preview.
@@ -14,6 +15,9 @@ createRoot(document.getElementById('site-background')).render(<SideRays {...sett
 
 const welcome = document.getElementById('welcome');
 if (welcome) createRoot(welcome).render(<Welcome />);
+
+const wall = document.getElementById('home-wall');
+if (wall) createRoot(wall).render(<DriftWall />);
 
 const about = document.getElementById('about');
 if (about) createRoot(about).render(<About />);

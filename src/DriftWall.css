@@ -1,0 +1,70 @@
+.drift-wall {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  perspective: 600px;
+  mask-image: radial-gradient(ellipse 78% 82% at 50% 46%, black, transparent),
+    linear-gradient(to top, black, transparent);
+  mask-composite: intersect;
+}
+
+.drift-wall__plane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 160%;
+  display: flex;
+  transform: translate(-50%, -50%) scale(1.18)
+    rotateX(calc(5deg + var(--pitch, 0deg))) rotateY(calc(-30deg + var(--yaw, 0deg)));
+  transition: transform 160ms ease-out;
+}
+
+.drift-wall__plane, .drift-wall__column, .drift-wall__track, .drift-wall__tile {
+  transform-style: preserve-3d;
+}
+
+.drift-wall__column { width: calc(180px + var(--gap)); }
+.drift-wall__track { animation: wall-drift linear infinite; }
+@keyframes wall-drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(var(--travel)); }
+}
+
+.drift-wall__tile {
+  box-sizing: border-box;
+  height: calc(var(--tile-height) + var(--gap));
+  padding: calc(var(--gap) / 2);
+}
+
+.drift-wall__tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+  opacity: 0.5;
+  filter: brightness(0.58) saturate(0.92);
+  transition: transform 420ms ease, opacity 420ms ease, filter 420ms ease;
+  user-select: none;
+  pointer-events: none;
+}
+
+.drift-wall[data-visible="false"] .drift-wall__track { animation-play-state: paused; }
+@media (hover: hover) {
+  .drift-wall__column:hover .drift-wall__track { animation-play-state: paused; }
+  .drift-wall__tile:hover img {
+    opacity: 1;
+    filter: saturate(1.05);
+    transform: translateZ(60px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drift-wall__track { animation-play-state: paused; }
+  .drift-wall__plane {
+    transform: translate(-50%, -50%) scale(1.18) rotateX(5deg) rotateY(-30deg);
+    transition: none;
+  }
+  .drift-wall__tile:hover img { transform: none; }
+  .drift-wall__tile img { transition: none; }
+}
