@@ -5,6 +5,7 @@ import DriftWall from './DriftWall';
 import About from './About';
 import MetallicPaint from './MetallicPaint';
 import Photography from './Photography';
+import GlitchText from './GlitchText';
 import './favorite.css';
 
 // Moonlight with the overrides from the shared React Bits preview.
@@ -28,6 +29,13 @@ if (about) createRoot(about).render(<About />);
 const favorite = document.getElementById('favorite-effect');
 const photography = document.getElementById('favorite-photography');
 if (photography) createRoot(photography).render(<Photography />);
+
+const musicTitle = document.getElementById('music-title');
+if (musicTitle) {
+  createRoot(musicTitle).render(
+    <GlitchText mode="rgb" offset={15}>{musicTitle.textContent}</GlitchText>
+  );
+}
 
 if (favorite) {
   const observer = new IntersectionObserver(([entry]) => {
