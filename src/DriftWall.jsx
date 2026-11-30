@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import './DriftWall.css';
 
-// Drift Wall adapted from React Bits (see DriftWall.LICENSE.txt).
+// Drift Wall adapted from React Bits (see ReactBits.LICENSE.txt).
 // Photos: https://github.com/elementary/wallpapers/blob/deb-packaging/debian/copyright
 const columns = [
   ['canazei-granite-ridges', 'ashim-dsilva', 'tj-holowaychuk'],

@@ -3,6 +3,8 @@ import SideRays from './SideRays';
 import Welcome from './Welcome';
 import DriftWall from './DriftWall';
 import About from './About';
+import MetallicPaint from './MetallicPaint';
+import './favorite.css';
 
 // Moonlight with the overrides from the shared React Bits preview.
 const settings = {
@@ -21,3 +23,17 @@ if (wall) createRoot(wall).render(<DriftWall />);
 
 const about = document.getElementById('about');
 if (about) createRoot(about).render(<About />);
+
+const favorite = document.getElementById('favorite-effect');
+if (favorite) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    createRoot(favorite).render(
+      <MetallicPaint text="Favorite" color="#ec4899" softness={0.92} dispersion={0}
+        angle={189} mouseTilt={1.5} distortion={1} speed={0.35} edgeBend={0}
+        scale={0.5} density={0.5} lightMode />
+    );
+  }, { rootMargin: '180px' });
+  observer.observe(favorite);
+}

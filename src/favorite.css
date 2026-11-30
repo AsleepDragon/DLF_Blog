@@ -1,0 +1,36 @@
+.favorite-section {
+  --nav-clearance: 76px;
+  min-height: calc(100vh - var(--nav-clearance));
+  min-height: calc(100svh - var(--nav-clearance));
+  box-sizing: border-box;
+  padding-top: clamp(8px, 1vw, 16px);
+  scroll-margin-top: var(--nav-clearance);
+}
+
+.favorite-heading {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+#favorite-title {
+  margin: 0;
+  font: 800 clamp(40px, 7vw, 84px)/1.12 system-ui, sans-serif;
+  background: linear-gradient(162deg, #5b183b 15%, #ec4899 40%, #f9c6df 53%, #81254f 65%, #ec4899 90%);
+  background-clip: text;
+  color: transparent;
+}
+
+#favorite-effect {
+  /* The shader draws the text at half scale in the center of its canvas. */
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.favorite-heading:has([data-painted]) #favorite-title { opacity: 0; }
