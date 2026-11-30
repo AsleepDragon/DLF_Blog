@@ -107,11 +107,9 @@
   filter: brightness(calc(0.66 + 0.19 * var(--pc-active))) contrast(calc(1.33 + 0.17 * var(--pc-active)))
     saturate(calc(0.33 + 0.17 * var(--pc-active))) var(--pc-holo-filter);
   opacity: calc(var(--pc-holo) * var(--pc-holo-gain) * (0.5 + 0.5 * var(--pc-active)));
-  -webkit-mask-image: var(--pc-pattern);
   -webkit-mask-size: var(--pc-pattern-size);
   -webkit-mask-position: calc(50% - var(--pc-shift-x) * 1.5) calc(65% - var(--pc-shift-y) * 1.5);
   -webkit-mask-repeat: repeat;
-  mask-image: var(--pc-pattern);
   mask-size: var(--pc-pattern-size);
   mask-position: calc(50% - var(--pc-shift-x) * 1.5) calc(65% - var(--pc-shift-y) * 1.5);
   mask-repeat: repeat;

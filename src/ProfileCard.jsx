@@ -305,7 +305,6 @@ const ProfileCard = ({
         '--pc-parallax': `${Math.max(0, parallax)}px`,
         '--pc-status': statusColor,
         '--pc-grain': GRAIN,
-        '--pc-pattern': iconUrl ? `url("${iconUrl}")` : 'linear-gradient(#000, #000)',
         '--pc-pattern-size': iconUrl ? '180% auto' : '100% 100%',
         '--pc-holo-gain': iconUrl ? 1.25 : 0.75,
         '--pc-holo-detail': iconUrl && foil === 'dark' ? 1 : 0
@@ -314,7 +313,10 @@ const ProfileCard = ({
       <div className="profile-card__body">
         <div className="profile-card__tile">
           <span className="profile-card__sheen" />
-          <span className="profile-card__holo">
+          <span
+            className="profile-card__holo"
+            style={iconUrl ? { maskImage: `url("${iconUrl}")`, WebkitMaskImage: `url("${iconUrl}")` } : undefined}
+          >
             <span className="profile-card__holo-glow" />
             <span className="profile-card__holo-shift" />
           </span>
