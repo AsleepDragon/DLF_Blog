@@ -4,6 +4,7 @@ import Welcome from './Welcome';
 import DriftWall from './DriftWall';
 import About from './About';
 import MetallicPaint from './MetallicPaint';
+import Photography from './Photography';
 import './favorite.css';
 
 // Moonlight with the overrides from the shared React Bits preview.
@@ -25,6 +26,9 @@ const about = document.getElementById('about');
 if (about) createRoot(about).render(<About />);
 
 const favorite = document.getElementById('favorite-effect');
+const photography = document.getElementById('favorite-photography');
+if (photography) createRoot(photography).render(<Photography />);
+
 if (favorite) {
   const observer = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;

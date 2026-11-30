@@ -1,0 +1,61 @@
+.photography {
+  display: grid;
+  grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+  align-items: center;
+  box-sizing: border-box;
+  min-height: min(68svh, 740px);
+  padding: clamp(28px, 4vh, 52px) clamp(16px, 3vw, 60px) 40px max(20px, calc(12.5% - 80px));
+  overflow: clip;
+  font-family: system-ui, sans-serif;
+}
+.photo-label {
+  --focus-ease: cubic-bezier(.65, 0, .35, 1);
+  position: relative;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  margin: 0;
+  padding: .5em .55em;
+  color: #18181b;
+  font-size: clamp(28px, 3.55vw, 60px);
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.photo-label [data-focused] {
+  filter: blur(3px);
+  transition: transform .5s var(--focus-ease), filter .5s var(--focus-ease);
+}
+.photo-label [data-focused="true"] { filter: none; transform: scale(1.28); }
+.photo-focus-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  color: #5227ff;
+  --stroke: linear-gradient(currentColor, currentColor);
+  background:
+    var(--stroke) left top / 18px 5px, var(--stroke) left top / 5px 18px,
+    var(--stroke) right top / 18px 5px, var(--stroke) right top / 5px 18px,
+    var(--stroke) left bottom / 18px 5px, var(--stroke) left bottom / 5px 18px,
+    var(--stroke) right bottom / 18px 5px, var(--stroke) right bottom / 5px 18px;
+  background-repeat: no-repeat;
+  transition: transform .5s var(--focus-ease), width .5s var(--focus-ease), height .5s var(--focus-ease);
+}
+.photography-deck { min-width: 0; }
+.photography-deck figure { margin: 0; }
+@media (max-width: 767px) {
+  .photography {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 18px;
+    padding: 40px 12px;
+  }
+  .photo-label { margin-left: 8px; font-size: clamp(30px, 6.2vw, 42px); }
+  .photography .card-swap-title { font-size: clamp(16px, 4.8vw, 24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-label [data-focused] { filter: none; transform: none; transition: none; }
+  .photo-focus-frame { display: none; }
+}
