@@ -1,0 +1,72 @@
+/* The second screen retains the first screen's shared animated background. */
+.about-section { scroll-margin-top: 96px; }
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100svh;
+  box-sizing: border-box;
+  padding-block: 100px;
+  overflow: clip;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+.about-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-width: 0;
+  padding-inline: clamp(20px, 3vw, 60px);
+}
+/* 320 × 420 includes the outer frame and footer. */
+.about-card.profile-card {
+  width: 320px;
+  max-width: 100%;
+  aspect-ratio: 16 / 21;
+  container-type: inline-size;
+  perspective: 1400px;
+}
+.about-card, .about-card * { box-sizing: border-box; }
+.about-card .profile-card__body {
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  gap: 12px;
+  border-radius: var(--pc-radius);
+}
+.about-card .profile-card__tile {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+  border-radius: calc(var(--pc-radius) - 8px);
+}
+.about-card .profile-card__photo {
+  /* Reserve headroom even at the maximum upward parallax. */
+  top: 18px;
+  bottom: auto;
+  height: calc(100% - 8px);
+  object-fit: contain;
+  filter: drop-shadow(0 8px 9px rgb(20 10 35 / 35%));
+}
+.about-card .profile-card__info { left: 28px; right: 28px; bottom: 28px; }
+.about-card .profile-card__name { font-size: clamp(26px, 6cqw, 36px); letter-spacing: .06em; }
+.about-card .profile-card__title { font-size: clamp(14px, 3cqw, 18px); margin-top: 8px; }
+.about-card .profile-card__footer { flex: 0 0 64px; padding: 4px 16px; gap: 14px; }
+.about-card .profile-card__avatar { width: 48px; height: 48px; }
+.about-card .profile-card__handle { font-size: clamp(13px, 3cqw, 18px); }
+.about-card .profile-card__status { font-size: 14px; margin-top: 3px; }
+.about-card .profile-card__contact { height: 44px; font-size: 15px; padding-inline: 16px; }
+.about-card .profile-card__contact:disabled { opacity: 1; cursor: default; filter: none; transform: none; }
+@container (max-width: 430px) {
+  .about-card .profile-card__body { padding: 8px; gap: 8px; }
+  .about-card .profile-card__info { left: 18px; right: 18px; bottom: 18px; }
+  .about-card .profile-card__footer { flex-basis: 54px; padding: 3px 8px; gap: 8px; }
+  .about-card .profile-card__avatar { width: 34px; height: 34px; }
+  .about-card .profile-card__status { font-size: 12px; }
+  .about-card .profile-card__contact { height: 36px; font-size: 12px; padding-inline: 10px; gap: 4px; }
+  .about-card .profile-card__contact svg { width: 16px; height: 16px; }
+}
+@media (max-width: 767px) {
+  .about-layout { grid-template-columns: minmax(0, 1fr); padding-block: 88px 64px; }
+  .about-profile { padding-inline: 24px; }
+  .about-content:empty { display: none; }
+}

@@ -1,0 +1,26 @@
+/* Floating capsule, adapted from larsen66's Navigation Menu on 21st.dev. */
+.site-nav {
+  position: fixed; top: max(24px, env(safe-area-inset-top)); left: 50%; z-index: 50;
+  transform: translateX(-50%); box-sizing: border-box; height: 48px;
+  width: max-content; max-width: min(400px, calc(100vw - 16px)); overflow: hidden;
+  border: 1px solid #e4e4e4; border-radius: 999px; background: rgb(255 255 255 / 80%);
+  backdrop-filter: blur(4px); box-shadow: 0 10px 15px -3px #0001, 0 4px 6px -4px #0003;
+  font: 500 14px/1.25 system-ui, sans-serif; color: #737373;
+  transition: max-width .42s cubic-bezier(.22,1,.36,1);
+}
+.site-nav[data-collapsed="true"] { max-width: 48px; }
+.site-nav__items, .site-nav ul { display: flex; align-items: center; }
+.site-nav__items { height: 100%; padding: 0 16px; gap: 8px; transition: opacity .2s, transform .32s; }
+.site-nav ul { list-style: none; padding: 0; margin: 0; gap: 16px; }
+.site-nav li { padding: 4px 8px; }
+.site-nav a { color: inherit; text-decoration: none; }
+.site-nav a:hover, .site-nav a:focus-visible { color: #111; }
+.site-nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; color: #111; flex: none; }
+.site-nav__arrow { transition: transform .32s; }
+.site-nav[data-collapsed="true"] .site-nav__items { opacity: 0; transform: translateX(-20px); pointer-events: none; }
+.site-nav[data-collapsed="true"] .site-nav__arrow { transform: rotate(-180deg); }
+.site-nav__open { position: absolute; inset: 0; width: 100%; height: 100%; display: grid; place-items: center; padding: 0; border: 0; background: transparent; border-radius: inherit; cursor: pointer; }
+.site-nav__open[hidden] { display: none; }
+.site-nav__open:focus-visible { outline: 2px solid #555; outline-offset: -4px; }
+@media (max-width: 639px) { .site-nav ul { gap: 4px; } .site-nav__items { padding: 0 10px; gap: 4px; } .site-nav li { padding-inline: 5px; } }
+@media (prefers-reduced-motion: reduce) { .site-nav, .site-nav__items, .site-nav__arrow { transition: none; } }

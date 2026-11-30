@@ -1,0 +1,11 @@
+.home-intro {
+  width: 50%; box-sizing: border-box; min-height: 100vh; min-height: 100svh;
+  padding-inline: clamp(12px, 4vw, 80px) 8px;
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; text-align: left;
+}
+.home-greeting {
+  margin: 0; color: #000; font: 700 clamp(15px, 3.75vw, 80px)/1.3 system-ui, sans-serif;
+  display: block; box-sizing: border-box; width: 100%; min-width: 0;
+  padding-right: 0.2em;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>个人博客</title>
+  <link rel="stylesheet" href="./assets/background.css">
+  <link rel="stylesheet" href="./src/navigation.css">
+  <style>
+    body { margin: 0; min-height: 100vh; isolation: isolate; background: #fff; }
+    #site-background { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div id="site-background" aria-hidden="true"></div>
+  <nav class="site-nav" aria-label="主导航" data-collapsed="false">
+    <div class="site-nav__items" id="nav-items">
+      <svg class="site-nav__arrow" viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11" /></svg>
+      <ul><li><a href="./index.html" aria-current="page">Home</a></li><li><a href="#about-section">About</a></li><li>Favorite</li><li>Contact</li></ul>
+    </div>
+    <button class="site-nav__open" type="button" aria-label="展开导航栏" aria-controls="nav-items" aria-expanded="true" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+    </button>
+  </nav>
+  <main>
+    <section class="home-intro" aria-label="欢迎"><div id="welcome"></div></section>
+    <section id="about-section" class="about-section" aria-label="关于杜龙飞"><div id="about"></div></section>
+  </main>
+  <script defer src="./src/navigation.js"></script>
+  <script defer src="./assets/background.js"></script>
+</body>
+</html>
